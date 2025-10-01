@@ -6,12 +6,9 @@ import {
 } from '@nestjs/common';
 import { KAFKA_CLIENT, KAFKA_TOPIC_NAME } from './kafka.constants';
 import { ClientKafka, KafkaStatus } from '@nestjs/microservices';
-import { Producer } from 'kafkajs';
 
 @Injectable()
 export class KafkaService implements OnModuleInit, OnModuleDestroy {
-  private kafkaProducer: Producer;
-
   constructor(
     @Inject(KAFKA_CLIENT) private readonly kafkaClient: ClientKafka,
   ) {}
@@ -23,7 +20,6 @@ export class KafkaService implements OnModuleInit, OnModuleDestroy {
     this.kafkaClient.subscribeToResponseOf(KAFKA_TOPIC_NAME);
 
     await this.kafkaClient.connect();
-    // await this.kafkaClient.consumer.connect();
   }
 
   async onModuleDestroy(): Promise<void> {
